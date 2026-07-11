@@ -1,0 +1,46 @@
+.profile-card,
+.info-card {
+  height: 100%;
+}
+
+.profile-card img {
+  height: 200px;
+  object-fit: cover;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.role {
+  font-size: 18px;
+  color: #1976d2;
+  font-weight: 600;
+}
+
+.description {
+  color: #666;
+}
+
+.action-btn {
+  display: flex;
+  justify-content: space-evenly;
+  margin-bottom: 15px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  margin: 15px 0;
+  font-size: 17px;
+}
+
+.status.active {
+  color: green;
+  font-weight: bold;
+}
+
+.status.inactive {
+  color: red;
+  font-weight: bold;
+}

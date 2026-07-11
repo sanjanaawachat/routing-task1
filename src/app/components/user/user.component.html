@@ -1,0 +1,88 @@
+<div class="container mt-5">
+
+  <div class="row">
+
+    <div class="col-12 d-flex justify-content-end">
+      <button
+        class="btn btn-outline-dark"
+        routerLink="adduser">
+        <i class="fa fa-plus me-2"></i>
+        Add User
+      </button>
+    </div>
+
+  </div>
+
+  <div class="row">
+        <div class="col-lg-4">
+
+      <div class="card shadow-sm">
+
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">User List</h5>
+        </div>
+
+        <ul class="list-group list-group-flush">
+
+          <li
+            *ngFor="let user of usersArr"
+            class="list-group-item user-item"
+            [routerLink]="['/user', user.userId]"
+            routerLinkActive="active-user">
+
+            <div class="d-flex align-items-center">
+
+              <img
+                [src]="user.profileImage"
+                [alt]="user.userName"
+                class="profile-img">
+
+              <div class="ms-3 flex-grow-1">
+
+                <h6 class="mb-1">{{ user.userName }}</h6>
+
+                <small class="text-muted">
+                  {{ user.userRole }}
+                </small>
+
+              </div>
+
+              <span
+                class="badge"
+                [ngClass]="{
+                  'bg-success': user.isActive,
+                  'bg-danger': !user.isActive
+                }">
+
+                {{ user.isActive ? 'Active' : 'Inactive' }}
+
+              </span>
+
+            </div>
+
+          </li>
+
+        </ul>
+
+      </div>
+
+    </div>
+
+  
+    <div class="col-lg-8">
+
+      <div class="card shadow-sm">
+
+        <div class="card-body">
+
+          <router-outlet></router-outlet>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

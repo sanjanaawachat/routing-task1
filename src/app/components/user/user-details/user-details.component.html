@@ -1,0 +1,99 @@
+<div class="container mt-4">
+  <div class="card shadow-lg">
+    <div class="card-body">
+
+      <div class="row">
+        <div class="col-md-4">
+
+          <mat-card class="profile-card">
+
+            <img
+              mat-card-image
+              [src]="userdetails.profileImage"
+              [alt]="userdetails.userName"
+              [title]="userdetails.userName">
+
+            <mat-card-content class="text-center">
+
+              <h3>{{ userdetails.userName }}</h3>
+
+              <p class="role">
+                {{ userdetails.userRole }}
+              </p>
+
+              <p class="description">
+                {{ userdetails.profileDescription }}
+              </p>
+
+            </mat-card-content>
+
+            <mat-card-actions class="action-btn">
+
+              <button
+                mat-raised-button
+                color="primary"
+                [routerLink]="['/user', userdetails.userId, 'edit']">
+                Edit
+              </button>
+
+              <button
+                mat-raised-button
+                color="warn"
+                (click)="onremoveuser(userdetails.userId)">
+                Delete
+              </button>
+
+            </mat-card-actions>
+
+          </mat-card>
+
+        </div>
+
+        <!-- Information Card -->
+        <div class="col-md-8">
+
+          <mat-card class="info-card">
+
+            <mat-card-header>
+              <mat-card-title>
+                Basic Information
+              </mat-card-title>
+            </mat-card-header>
+
+            <mat-card-content>
+
+              <div class="info-row">
+                <strong>User ID:</strong>
+                <span>{{ userdetails.userId }}</span>
+              </div>
+
+              <div class="info-row">
+                <strong>Experience:</strong>
+                <span>{{ userdetails.experienceYears }} Years</span>
+              </div>
+
+              <div class="info-row">
+                <strong>Status:</strong>
+
+                <span
+                  class="status"
+                  [ngClass]="{
+                    active: userdetails.isActive,
+                    inactive: !userdetails.isActive
+                  }">
+                  {{ userdetails.isActive ? 'Active' : 'Inactive' }}
+                </span>
+
+              </div>
+
+            </mat-card-content>
+
+          </mat-card>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
