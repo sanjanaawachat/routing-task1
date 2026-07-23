@@ -16,10 +16,15 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatDialogModule } from '@angular/material/dialog';
 import {MatSnackBarModule} from '@angular/material/snack-bar';
+import {MatIconModule} from '@angular/material/icon';
+
 import { GetConfirmComponent } from './components/get-confirm/get-confirm.component';
+import { AuthComponent } from './components/auth/auth.component';
+import { HttpClientModule } from '@angular/common/http';
 @NgModule({
   declarations: [
     AppComponent,
+    AuthComponent,
     HomeComponent,
     UserComponent,
     ProductsComponent,
@@ -27,21 +32,22 @@ import { GetConfirmComponent } from './components/get-confirm/get-confirm.compon
     NavbarComponent,
     UserDetailsComponent,
     UserFormComponent,
-    GetConfirmComponent
+    GetConfirmComponent,
+
   ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    BrowserAnimationsModule,
-    MatButtonModule,
-    CommonModule,
-    ReactiveFormsModule,
-     MatCardModule,
-     MatSnackBarModule,
-     MatDialogModule
-     
-  
-  ],
+imports: [
+  BrowserModule,
+  BrowserAnimationsModule,
+  AppRoutingModule,
+  CommonModule,
+ReactiveFormsModule,
+  HttpClientModule,
+  MatButtonModule,
+  MatCardModule,
+  MatDialogModule,
+  MatSnackBarModule,
+  MatIconModule
+],
   providers: [],
   bootstrap: [AppComponent]
 })

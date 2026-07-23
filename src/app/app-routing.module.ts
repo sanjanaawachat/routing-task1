@@ -6,21 +6,29 @@ import { ProductsComponent } from './components/products/products.component';
 import { FairsComponent } from './components/fairs/fairs.component';
 import { UserFormComponent } from './components/user/user-form/user-form.component';
 import { UserDetailsComponent } from './components/user/user-details/user-details.component';
+import { AuthGuard } from './services/authguard';
+import { AuthComponent } from './components/auth/auth.component';
 
 const routes: Routes = [
-  {
+   {
     path: '',
+    component:AuthComponent
+  },
+  {
+    path: 'home',
     component: HomeComponent
   },
-
+ 
   {
     path: 'user',
     component: UserComponent,
+    // canActivate: [AuthGuard],
     children: [
    
       {
         path: 'adduser',
         component: UserFormComponent
+      
       },
       {
         path: ':userId',

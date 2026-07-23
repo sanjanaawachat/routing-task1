@@ -8,7 +8,7 @@ export class SnackbarService {
 
    constructor(private snackBar: MatSnackBar) {}
 
-  openSnackBar(message: string) {
+  openSnackBar(message:any) {
     this.snackBar.open(message, 'Close', {
       duration: 3000
     });

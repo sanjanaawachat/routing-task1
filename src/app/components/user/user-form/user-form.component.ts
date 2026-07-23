@@ -24,6 +24,7 @@ export class UserFormComponent implements OnInit {
   editUserId!: string;
   isInEditmode = false;
 
+  loginForm!: FormGroup;
   userForm!: FormGroup;
   imagePreview: string | ArrayBuffer | null = null;
   selectedFile!: File;
@@ -271,4 +272,6 @@ isAddSameHandler() {
     }
 
   }
+
+  
 }
